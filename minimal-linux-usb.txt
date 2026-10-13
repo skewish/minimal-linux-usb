@@ -11,15 +11,12 @@ minimal-linux-usb
 2. start the parent system without the usb drive inserted
 
 3. within the parent system (debian) open a terminal & become superuser
-
 ~# su -
 
 4. install extlinux packages on the parent system (if not already present)
-
 ~# apt install extlinux mtools syslinux syslinux-common
 
 5. insert a usb drive & identify it (rec. be certain it's correct)
-
 ~# lsblk (sample output information shown)
 
 	NAME     MAJ:MIN  RM     SIZE  RO   TYPE   MOUNTPOINTS
@@ -32,12 +29,10 @@ minimal-linux-usb
 	\-sdb1     8:17    1     7.3G	0   part   /mnt/sdb1
 
 6. unmount everything on the target usb (/dev/sdb) & shred it
-
 ~# umount /dev/sdb1
 ~# shred -v -n 1 /dev/sdb
 
 7. create a new, single partition on /dev/sdb using fdisk
-
 ~# fdisk /dev/sdb (rec. use mostly the default selections)
 
 	Command (m for help): n
@@ -49,45 +44,37 @@ minimal-linux-usb
 	Command (m for help): w
 
 8. add mbr.bin from extlinux to /dev/sdb
-
 ~# cat /usr/lib/EXTLINUX/mbr.bin > /dev/sdb
 
 9. create & mount a filesystem on the new partition (/dev/sdb1)
-
 ~# mkdir /mnt/sdb1
 ~# mkfs.ext4 /dev/sdb1
 ~# mount -t ext4 /dev/sdb1 /mnt/sdb1
 
 10. copy everything from /mnt/sda8 to /mnt/sdb1 (remove build archives 1st)
-
 ~# mount -t ext4 /dev/sda8 /mnt/sda8
 ~# cp -p -r /mnt/sda8/* /mnt/sdb1
 
 11. create a swapfile in /mnt/sdb1/var
-
 ~# fallocate -l 1G /mnt/sdb1/var/swapfile
 ~# chmod 0600 /mnt/sdb1/var/swapfile
 ~# mkswap /mnt/sdb1/var/swapfile
 
 12. create /mnt/sdb1/boot/initramfs (from the parent kernel)
-
 ~# cd /mnt/sdb1
 ~# mkinitramfs -m list -o /mnt/sdb1/boot/initramfs-$(uname)
 ~# ln -f -s boot/initramfs* initramfs
 
 13. install extlinux bootloader components in /mnt/sdb1/etc
-
 ~# extlinux -i /mnt/sdb1/etc
 
 14. identify the PARTUUID of the new partition (or the UUID can be used)
-
 ~# blkid /dev/sdb1 (sample output information shown)
 
 	/dev/sdb1: UUID="########-####-####-####-############"
 	BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="1234abcd-01"
 
 15. create /mnt/sdb1/etc/syslinux.cfg (use your PARTUUID)
-
 ~# cat > /mnt/sdb1/etc/syslinux.cfg << 'done'
 DEFAULT linux noresume
 LABEL linux
@@ -97,7 +84,6 @@ APPEND root=PARTUUID="1234abcd-01" net.ifnames=0
 done
 
 16. modify /mnt/sdb1/etc/fstab (use your PARTUUID)
-
 ~# cat > /mnt/sdb1/etc/fstab << 'done'
 #proc /proc proc defaults 0 0
 #sysfs /sys sysfs defaults 0 0
@@ -106,8 +92,7 @@ PARTUUID="1234abcd-01" / ext4 defaults 0 1
 /var/swapfile none swap sw 0 0
 done
 
-17. update file permissions
-
+17. insure file permissions are correct
 ~# chmod -v -R g-w,o-w /mnt/sdb1/*
 
 18. reboot with the usb drive inserted (it should start)
