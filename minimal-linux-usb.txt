@@ -61,7 +61,7 @@ minimal-linux-usb
 ~# mkswap /mnt/sdb1/var/swapfile
 
 12. create /mnt/sdb1/boot/initramfs (from the parent kernel)
-~# cd /mnt/sdb1
+~# cd /mnt/sdb1/
 ~# mkinitramfs -m list -o /mnt/sdb1/boot/initramfs-$(uname)
 ~# ln -f -s boot/initramfs* initramfs
 
