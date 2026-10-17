@@ -92,7 +92,7 @@ PARTUUID="1234abcd-01" / ext4 defaults 0 1
 /var/swapfile none swap sw 0 0
 done
 
-17. insure file permissions are correct
+17. insure all file permissions are correct
 ~# chmod -v -R g-w,o-w /mnt/sdb1/*
 
 18. reboot with the usb drive inserted (it should start)
