@@ -16,7 +16,7 @@ minimal-linux-usb
 4. install extlinux packages on the parent system (if not already present)
 ~# apt install extlinux mtools syslinux syslinux-common
 
-5. insert a usb drive & identify it (rec. be certain it's correct)
+5. insert a usb drive & identify it (be certain it's correct)
 ~# lsblk (sample output information shown)
 
 	NAME     MAJ:MIN  RM     SIZE  RO   TYPE   MOUNTPOINTS
@@ -33,7 +33,7 @@ minimal-linux-usb
 ~# shred -v -n 1 /dev/sdb
 
 7. create a new, single partition on /dev/sdb using fdisk
-~# fdisk /dev/sdb (rec. use mostly the default selections)
+~# fdisk /dev/sdb (use mostly the default selections)
 
 	Command (m for help): n
 	Partition type (default p): <Enter>
